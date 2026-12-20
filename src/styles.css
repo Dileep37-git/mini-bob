@@ -1,0 +1,266 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #fff7ed;
+  color: #292524;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 14px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  flex: none;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.header p {
+  margin: 2px 0 0;
+  color: #78716c;
+  font-size: 0.9rem;
+}
+
+.chat-card,
+.tasks-card {
+  background: #ffffff;
+  border: 1px solid #fed7aa;
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 6px 20px rgba(180, 83, 9, 0.08);
+}
+
+.chat {
+  height: 46vh;
+  min-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+
+.bubble-row {
+  display: flex;
+}
+
+.bubble-row.user {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 82%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bubble.bob {
+  background: #ffedd5;
+  border-bottom-left-radius: 6px;
+}
+
+.bubble.user {
+  background: #f97316;
+  color: #ffffff;
+  border-bottom-right-radius: 6px;
+}
+
+.typing {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ea580c;
+  animation: blink 1s infinite;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.chip {
+  border: 1px solid #fdba74;
+  background: #fff7ed;
+  color: #9a3412;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: #ffedd5;
+}
+
+.composer,
+.task-form {
+  display: flex;
+  gap: 8px;
+}
+
+.composer input,
+.task-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #e7e5e4;
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 1rem;
+}
+
+.composer button,
+.task-form button {
+  border: 0;
+  border-radius: 12px;
+  background: #f97316;
+  color: #ffffff;
+  padding: 0 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tasks-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.tasks-head h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.tasks-head span {
+  color: #78716c;
+  font-size: 0.9rem;
+}
+
+.progress {
+  height: 9px;
+  border-radius: 999px;
+  background: #ffedd5;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #f97316;
+  transition: width 0.25s ease;
+}
+
+.empty {
+  color: #78716c;
+}
+
+.task-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fff7ed;
+  border-radius: 12px;
+  padding: 9px 11px;
+}
+
+.task-list label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.task-list li.done span {
+  text-decoration: line-through;
+  color: #a8a29e;
+}
+
+.delete {
+  border: 0;
+  background: transparent;
+  color: #b91c1c;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.clear {
+  margin-top: 12px;
+  border: 1px solid #fdba74;
+  background: #ffffff;
+  color: #9a3412;
+  border-radius: 12px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+@media (min-width: 720px) {
+  .app {
+    max-width: 760px;
+  }
+
+  .chat {
+    height: 52vh;
+  }
+}
